@@ -2,6 +2,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { LazyMount } from "@/components/LazyMount";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { YouTubePlayButton } from "@/components/YouTubePlayButton";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 
 // Genuinely deferred, 10 Sep 2026 (mobile performance pass) — see
@@ -105,11 +106,17 @@ export function FounderSection({
   media,
   copy,
   carouselSeconds,
+  youtubeId = null,
 }: {
   media: Media;
   copy: OurStoryCopyContent;
   carouselSeconds?: number;
+  /** YouTube video ID for the with-sound video; null/omitted hides the play button. */
+  youtubeId?: string | null;
 }) {
+  // iframe title (19 Dec 2026) — see WeStartedByListeningSection.tsx.
+  const videoTitle =
+    (media?.type === "image" && media.alt) || "The Person Behind KIBO — video";
   // Both "KIBO" mentions render in the accent color — split each string
   // at "KIBO." rather than storing the prefix/accent word as separate
   // constants, since the accent word is always the fixed literal "KIBO."
@@ -295,15 +302,12 @@ export function FounderSection({
                 own button (30 Aug 2026 sizing, see that file's own
                 comment — reduced from the original 51.2px/19.2px, owner:
                 "video play buttons need to be smaller"). */}
-            <button
-              type="button"
-              aria-label="Play video — The Person Behind KIBO (video coming soon)"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-background shadow-md transition-transform hover:scale-105"
-            >
-              <svg viewBox="0 0 24 24" className="ml-1 h-4 w-4 fill-charcoal" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
+            {/* Wired up 19 Dec 2026 — see WeStartedByListeningSection.tsx. */}
+            <YouTubePlayButton
+              youtubeId={youtubeId}
+              label="The Person Behind KIBO"
+              title={videoTitle}
+            />
           </div>
         </div>
 

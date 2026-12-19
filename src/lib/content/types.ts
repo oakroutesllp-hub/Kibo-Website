@@ -63,10 +63,21 @@ export type HomepageContent = {
 // `HomepageContent.heroMedia` (unchanged, already existed). Falls back to
 // each section's current placeholder image (see sampleContent.ts) when
 // unset, same per-field fallback pattern as every other content type.
+//
+// `*YoutubeId` fields added 19 Dec 2026 (KIBO_Video_YouTube_Embed_Build_
+// Brief.md): the ~2-2.5 min with-sound videos live on YouTube
+// (Unlisted) and play in an embedded modal, so each slot has an
+// optional extracted video ID, deliberately SEPARATE from the `Media`
+// above (poster image / silent loop / carousel stays exactly as it
+// was). `null` = no YouTube link set → that slot's play button is
+// hidden.
 export type OurStoryContent = {
   listeningMedia: Media;
   tiruppurMedia: Media;
   founderMedia: Media;
+  listeningYoutubeId: string | null;
+  tiruppurYoutubeId: string | null;
+  founderYoutubeId: string | null;
 };
 
 export type ArticleContent = {

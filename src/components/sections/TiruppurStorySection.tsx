@@ -3,6 +3,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { LazyBackgroundVideo } from "@/components/LazyBackgroundVideo";
 import { LazyMount } from "@/components/LazyMount";
+import { YouTubePlayButton } from "@/components/YouTubePlayButton";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 import { TIRUPPUR_PHOTO } from "@/lib/tiruppurSection";
 
@@ -101,11 +102,17 @@ export function TiruppurStorySection({
   media,
   copy,
   carouselSeconds,
+  youtubeId = null,
 }: {
   media?: Media;
   copy: OurStoryCopyContent;
   carouselSeconds?: number;
+  /** YouTube video ID for the with-sound video; null/omitted hides the play button. */
+  youtubeId?: string | null;
 }) {
+  // iframe title (19 Dec 2026) — see WeStartedByListeningSection.tsx.
+  const videoTitle =
+    (media?.type === "image" && media.alt) || "Where apparel runs deep — video";
   // "KIBO" split out of the closing-bold copy, 31 Aug 2026 (owner,
   // testing live mobile, after a brief back-and-forth: "I think we just
   // say KIBO bold and then 'works within ecosystems like these' can be
@@ -364,17 +371,21 @@ export function TiruppurStorySection({
             — same reduced size as those two buttons (30 Aug 2026, owner:
             "video play buttons need to be smaller"), matched from the
             start rather than shipped oversized then fixed. */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <button
-            type="button"
-            aria-label="Play video — Where apparel runs deep (video coming soon)"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-background shadow-md transition-transform hover:scale-105"
-          >
-            <svg viewBox="0 0 24 24" className="ml-1 h-4 w-4 fill-charcoal" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </button>
-        </div>
+        {/* Wired up 19 Dec 2026 (KIBO_Video_YouTube_Embed_Build_Brief.
+            md): opens the YouTube video; the ambient background above
+            (photo / silent loop) is untouched. With no YouTube link
+            set there is no button — and no empty full-frame wrapper
+            either, rather than leaving an invisible layer over the
+            frame. */}
+        {youtubeId && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <YouTubePlayButton
+              youtubeId={youtubeId}
+              label="Where apparel runs deep"
+              title={videoTitle}
+            />
+          </div>
+        )}
 
         {/* Dark-to-transparent scrim — see file comment above. Sits above
             the photo, below the text panel. Flipped to `bg-gradient-to-l`

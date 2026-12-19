@@ -170,9 +170,9 @@ export default async function Home() {
         compactQuote={settings.testimonialsCompactQuote}
       />
       <CTANudgeSection copy={ctaNudgeCopy} testimonialsVisible={testimonialsVisible} />
-      <WeStartedByListeningSection media={ourStory.listeningMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
-      <TiruppurStorySection media={ourStory.tiruppurMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
-      <FounderSection media={ourStory.founderMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
+      <WeStartedByListeningSection youtubeId={ourStory.listeningYoutubeId} media={ourStory.listeningMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
+      <TiruppurStorySection youtubeId={ourStory.tiruppurYoutubeId} media={ourStory.tiruppurMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
+      <FounderSection youtubeId={ourStory.founderYoutubeId} media={ourStory.founderMedia} copy={ourStoryCopy} carouselSeconds={settings.carouselIntervalSeconds} />
       {/* Certifications, 4 Sep 2026 — moved here, same day, owner's
           final placement call: "certifications should appear below
           the story... and above the footer, not before our story." —

@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { LazyMount } from "@/components/LazyMount";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { BackToHomeLink } from "@/components/BackToHomeLink";
+import { YouTubePlayButton } from "@/components/YouTubePlayButton";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 
 // Genuinely deferred, 10 Sep 2026 (mobile performance pass) — unlike
@@ -83,12 +84,19 @@ export function WeStartedByListeningSection({
   copy,
   showBackToHome = false,
   carouselSeconds,
+  youtubeId = null,
 }: {
   media: Media;
   copy: OurStoryCopyContent;
   showBackToHome?: boolean;
   carouselSeconds?: number;
+  /** YouTube video ID for the with-sound video; null/omitted hides the play button. */
+  youtubeId?: string | null;
 }) {
+  // iframe title (19 Dec 2026): the slot's own alt-text if it has one,
+  // else a plain fallback — see KIBO_Video_YouTube_Embed_Build_Brief.md.
+  const videoTitle =
+    (media?.type === "image" && media.alt) || "We Started by Listening — video";
   return (
     <section id="listening" className="w-full scroll-mt-24 bg-background">
       {/* "OUR STORY" pulled out of the left column and made its own
@@ -411,15 +419,16 @@ export function WeStartedByListeningSection({
                 sections' buttons (Listening/Tiruppur/Founder), same
                 "keep them all matching" rule as the original 29 Aug
                 reduction. */}
-            <button
-              type="button"
-              aria-label="Play video — We Started by Listening (video coming soon)"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-background shadow-md transition-transform hover:scale-105"
-            >
-              <svg viewBox="0 0 24 24" className="ml-1 h-4 w-4 fill-charcoal" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
+            {/* Wired up 19 Dec 2026 (KIBO_Video_YouTube_Embed_Build_
+                Brief.md) — was a button that did nothing ("video coming
+                soon"). Same size/position as before; now opens the
+                YouTube video, and renders nothing at all when no
+                YouTube link is set in Sanity. */}
+            <YouTubePlayButton
+              youtubeId={youtubeId}
+              label="We Started by Listening"
+              title={videoTitle}
+            />
           </div>
         </div>
 

@@ -66,6 +66,10 @@ export const sampleOurStory: OurStoryContent = {
     url: "/our-story/founder-placeholder-2.jpg",
     alt: "",
   },
+  // No YouTube links without a Sanity document → no play buttons.
+  listeningYoutubeId: null,
+  tiruppurYoutubeId: null,
+  founderYoutubeId: null,
 };
 
 // Footer Build Brief content spec (frozen 21 Aug 2026) — this is the

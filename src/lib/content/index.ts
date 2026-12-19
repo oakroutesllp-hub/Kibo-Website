@@ -9,6 +9,7 @@ import {
   sampleSiteSettings,
 } from "./sampleContent";
 import { PRODUCT_CATEGORIES } from "@/lib/productCategories";
+import { extractYouTubeId } from "@/lib/youtube";
 import {
   CUSTOM_PROCESS_STEPS,
   CUSTOM_ATTRIBUTES,
@@ -244,20 +245,23 @@ type RawOurStory = {
   listeningVideoUrl?: string;
   listeningCarousel?: Image[];
   listeningAltText?: string;
+  listeningYoutubeUrl?: string;
   tiruppurMedia?: Image;
   tiruppurVideoUrl?: string;
   tiruppurCarousel?: Image[];
   tiruppurAltText?: string;
+  tiruppurYoutubeUrl?: string;
   founderMedia?: Image;
   founderVideoUrl?: string;
   founderCarousel?: Image[];
   founderAltText?: string;
+  founderYoutubeUrl?: string;
 };
 
 const ourStoryQuery = `*[_type == "ourStory"][0]{
-  listeningMedia, "listeningVideoUrl": listeningVideo.asset->url, listeningCarousel, listeningAltText,
-  tiruppurMedia, "tiruppurVideoUrl": tiruppurVideo.asset->url, tiruppurCarousel, tiruppurAltText,
-  founderMedia, "founderVideoUrl": founderVideo.asset->url, founderCarousel, founderAltText
+  listeningMedia, "listeningVideoUrl": listeningVideo.asset->url, listeningCarousel, listeningAltText, listeningYoutubeUrl,
+  tiruppurMedia, "tiruppurVideoUrl": tiruppurVideo.asset->url, tiruppurCarousel, tiruppurAltText, tiruppurYoutubeUrl,
+  founderMedia, "founderVideoUrl": founderVideo.asset->url, founderCarousel, founderAltText, founderYoutubeUrl
 }`;
 
 // `/our-story` page media — see OurStoryContent's own comment. Same
@@ -285,6 +289,11 @@ export async function getOurStory(): Promise<OurStoryContent> {
       founderMedia:
         resolveMedia(doc.founderMedia, doc.founderVideoUrl, "", doc.founderCarousel, doc.founderAltText) ??
         sampleOurStory.founderMedia,
+      // YouTube links → bare video IDs (19 Dec 2026) — `null` when unset
+      // or unparseable, which hides that slot's play button.
+      listeningYoutubeId: extractYouTubeId(doc.listeningYoutubeUrl),
+      tiruppurYoutubeId: extractYouTubeId(doc.tiruppurYoutubeUrl),
+      founderYoutubeId: extractYouTubeId(doc.founderYoutubeUrl),
     };
   } catch {
     return sampleOurStory;
