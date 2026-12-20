@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
@@ -80,7 +80,7 @@ export function Nav({ settings }: { settings: SiteSettingsContent }) {
   const navLinks = applyNavLabelOverrides(getVisibleNavLinks(settings.showBlogInNav), settings);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const isHome = pathname === "/";
   // Renamed on destructure — `open` is already this component's own
   // mobile-hamburger-menu state; `useTalkToKibo()`'s `open` is an
@@ -88,36 +88,27 @@ export function Nav({ settings }: { settings: SiteSettingsContent }) {
   // silently shadow it.
   const { open: openTalkToKibo } = useTalkToKibo();
 
+  // 20 Dec 2026 (owner, with the new hero video): the nav is now ALWAYS a
+  // solid white band — no more floating transparently over the Hero — and
+  // the Hero media starts below it. The old "transparent until scrolled
+  // past Hero" observer was removed with that. This effect publishes the
+  // bar's real height as `--nav-h` so Hero can start its media exactly
+  // underneath, at any width, with no hardcoded pixel value.
   useEffect(() => {
-    if (!isHome) return;
-
-    const hero = document.getElementById("hero");
-    if (!hero) return;
-
-    const observer = new IntersectionObserver(([entry]) => setScrolledPastHero(!entry.isIntersecting), {
-      threshold: 0,
-    });
-    observer.observe(hero);
-    // Reset in the cleanup (fires when `isHome` flips away, e.g. leaving
-    // Home) rather than synchronously in the effect body — setState
-    // directly in an effect body triggers cascading renders and is a lint
-    // error; a cleanup callback is the correct place to react to the
-    // external transition away from Home.
-    return () => {
-      observer.disconnect();
-      setScrolledPastHero(false);
-    };
-  }, [isHome]);
-
-  const showSolidBar = !isHome || scrolledPastHero;
+    const el = headerRef.current;
+    if (!el) return;
+    const publish = () =>
+      document.documentElement.style.setProperty("--nav-h", `${el.getBoundingClientRect().height}px`);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <header
-      className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-40 ${
-        showSolidBar
-          ? "border-b border-charcoal/8 bg-background backdrop-blur"
-          : "bg-background/45 backdrop-blur-[2px]"
-      }`}
+      ref={headerRef}
+      className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-40 border-b border-charcoal/8 bg-background`}
     >
       {/*
         Opacity increased (30 Aug 2026, owner: "has to be a little more
