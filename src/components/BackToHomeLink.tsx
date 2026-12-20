@@ -23,6 +23,12 @@ import Link from "next/link";
 //   Home on mobile is very small. On desktop looks OK") — `text-body`
 //   (15px) below `sm`, `sm:text-support` (13px, the prior universal
 //   size, confirmed fine on desktop) at `sm` and up.
+// `text-charcoal/50` → `text-charcoal/70` (20 Dec 2026): a Lighthouse
+// run on /our-story measured the old colour at 3.18:1 on white, under
+// WCAG AA's 4.5:1 minimum. Earlier audits only covered the homepage,
+// which doesn't show this link, so it was missed on Products, Catalog
+// and Our Story. Same bump already used for every other `/60` → `/70`
+// text fix on the site; hover still goes to full charcoal.
 // `tracking-[0.14em]` → `tracking-[0.16em]` (1 Sep 2026, owner-requested
 // site-wide unification after a typography audit found four different
 // uppercase-label tracking values in use: 0.16em (Eyebrow.tsx, Hero.tsx's
@@ -35,7 +41,7 @@ export function BackToHomeLink() {
   return (
     <Link
       href="/"
-      className="inline-flex items-center gap-1.5 text-body font-semibold uppercase tracking-[0.16em] text-charcoal/50 transition-colors hover:text-charcoal sm:text-support"
+      className="inline-flex items-center gap-1.5 text-body font-semibold uppercase tracking-[0.16em] text-charcoal/70 transition-colors hover:text-charcoal sm:text-support"
     >
       <svg
         viewBox="0 0 24 24"
