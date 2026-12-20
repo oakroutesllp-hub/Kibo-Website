@@ -53,18 +53,18 @@ export const sampleHomepage: HomepageContent = {
 export const sampleOurStory: OurStoryContent = {
   listeningMedia: {
     type: "image",
-    url: "/our-story/listening-placeholder.jpg",
-    alt: "",
+    url: "/our-story/listening-ship.jpg",
+    alt: "A container ship at sea, seen from above",
   },
   tiruppurMedia: {
     type: "image",
-    url: "/our-story/tiruppur-photo-4.jpg",
-    alt: "",
+    url: "/our-story/tiruppur-aerial.jpg",
+    alt: "Aerial view of Tiruppur, India",
   },
   founderMedia: {
     type: "image",
-    url: "/our-story/founder-placeholder-2.jpg",
-    alt: "",
+    url: "/our-story/founder-face.jpg",
+    alt: "Girisha Keswani, KIBO's founder, speaking to camera",
   },
   // No YouTube links without a Sanity document → no play buttons.
   listeningYoutubeId: null,
