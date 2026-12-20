@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-16">
       <div className="flex flex-col gap-2">
         <h1 className="text-h2 font-semibold text-charcoal">Privacy Policy</h1>
-        <p className="text-micro text-charcoal/50">Last updated: 3 September 2026</p>
+        <p className="text-micro text-charcoal/50">Last updated: 20 December 2026</p>
       </div>
 
       <div className="flex flex-col gap-6 text-support leading-relaxed text-charcoal/80">
@@ -84,6 +84,15 @@ export default function PrivacyPolicyPage() {
           not use cookies, does not collect your name or email, and does not
           track you across other websites — it can&apos;t identify you
           personally, only that &ldquo;a visit happened.&rdquo;
+        </p>
+        <p>
+          Some pages on this site include videos hosted on YouTube, which
+          is owned by Google. A video does not load until you press its
+          play button, and we use YouTube&apos;s privacy-enhanced mode, which
+          means YouTube does not store information about you from our
+          site unless you choose to play the video. Once you press play,
+          YouTube may collect information about your viewing, which is
+          covered by Google&apos;s own privacy policy rather than this one.
         </p>
         <p>
           Links to KIBO&apos;s LinkedIn and Instagram pages take you to
