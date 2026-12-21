@@ -207,7 +207,7 @@ export function FounderSection({
           previously-tuned desktop/tablet spacing exactly as it was —
           this is a mobile-only reduction, not a re-tuning of the whole
           section. */}
-      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pt-[5.4rem] pb-10 sm:px-10 sm:pt-[6.75rem] sm:pb-[6.75rem] lg:grid-cols-[1.4fr_1fr] lg:gap-0">
+      <div className="mx-auto flex w-full max-w-[1728px] flex-col items-center gap-10 px-6 pt-[5.4rem] pb-10 sm:gap-12 sm:px-10 sm:pt-[6.75rem] sm:pb-[6.75rem]">
         {/* Left column — founder photo placeholder, click-to-play.
             `lg:pr-16` — mirrors Listening's own left (video) column
             exactly. `ml-auto` on the box hugs the divider-side boundary,
@@ -247,12 +247,80 @@ export function FounderSection({
             led to KIBO' and the thumbnail [is] much fainter... make
             sure the pen width matches with the rest of the accent
             lines"). */}
-        <div className="relative lg:pr-16">
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 hidden w-px bg-charcoal/20 lg:block"
-          />
-          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-full">
+        {/* Layout changed 21 Dec 2026 (owner, after the video was enlarged to
+            play in place): text now sits ABOVE the video at every width, single
+            centred column, no divider; the video is centred below it. */}
+        {/* Right column — text. `uppercase` dropped from the headline
+            (29 Aug 2026, owner: "Text should be sentence case not all
+            caps") — the copy in founderSection.ts was already typed
+            sentence-case ("The story" / "behind KIBO."); `uppercase` was
+            overriding that with all-caps, same fix already applied to
+            Supply/Long Run/We Started by Listening's headlines earlier
+            this project. Plain `lg:pl-16` — text left-aligns by default
+            block flow, no flex/items trick needed on the right side of
+            a divider, same as Listening's own text column now. */}
+        {/* Mobile centering fix, 31 Aug 2026 — same bug and fix as
+            WeStartedByListeningSection's own text column (owner: "the
+            text is left aligned... does not look good," said about both
+            this section and that one). `items-center text-center` below
+            `lg`, `lg:items-start lg:text-left` restores the exact
+            original desktop reading direction unchanged. */}
+        <div className="flex w-full flex-col items-center justify-center gap-6 text-center">
+          <div className="flex flex-col items-center gap-6">
+            {/* Top dash reintroduced (30 Aug 2026, owner: "introduce that
+                same horizontal line anchor, anchoring pattern if you can"
+                — referring to Custom/Tiruppur's dash-above-headline
+                device). The paragraph 1/2 dash below stays too — this
+                section carries two dashes, matching that same anchoring
+                pattern. */}
+            <span aria-hidden="true" className="h-px w-9 bg-sage-green/60" />
+
+            {/* `text-h2` (30px), weight/tracking matched to Supply's
+                headline, `font-bold leading-[1.1] tracking-tight`
+                (30 Aug 2026, owner: "these fonts should look the same as
+                you build your market, we build the supply behind it"). */}
+            <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
+              <span className="block">{copy.founderHeadlineLine1}</span>
+              <span className="block">
+                {headlineLine2Prefix}
+                <span className="text-sage-green">KIBO</span>
+              </span>
+            </h2>
+
+            {/* `text-body` (15px). Dash inserted after the first
+                paragraph — Listening has exactly one dash, between its
+                two paragraphs; Founder has three paragraphs rather than
+                two, so the same "one paragraph, then a dash, then the
+                rest" rhythm lands here, between paragraph 1 and 2. */}
+            {/* `items-center lg:items-start` added, 31 Aug 2026 (owner,
+                testing live: "under 'I set out to build something on my
+                own,' the horizontal line needs to be centered, it's
+                currently on the left side") — this inner wrapper had no
+                alignment override of its own, unlike its two ancestors
+                (both already fixed earlier this same pass); a flex
+                column with no `items-*` defaults to `stretch`, which for
+                a fixed-width child like the `w-9` dash (or a `max-w-xl`-
+                capped paragraph) resolves to flush-left, not centered —
+                the outer centering never actually reached this specific
+                span. */}
+            <div className="flex flex-col items-center gap-4">
+              <p className="max-w-xl text-body text-charcoal/70">{copy.founderParagraph1}</p>
+              <span aria-hidden="true" className="h-px w-9 bg-charcoal/20" />
+              <p className="max-w-xl text-body text-charcoal/70">{copy.founderParagraph2}</p>
+              <p className="max-w-xl text-body text-charcoal/70">
+                {paragraph3Prefix}
+                {/* `text-sage-green` → `text-sage-green-deep`, 3 Sep
+                    2026 (a real Lighthouse audit measured plain
+                    sage-green at this 15px/normal-weight size at
+                    4.25:1, under WCAG's 4.5:1 minimum) — see
+                    globals.css's own comment on the new token. */}
+                <span className="text-sage-green-deep">KIBO.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="relative w-full max-w-3xl">
+          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-background">
             {/* Media slot made Sanity-editable, 30 Aug 2026 — same
                 image/video/placeholder branching as Listening's own
                 column. This is the one section where a real video shoot
@@ -311,75 +379,6 @@ export function FounderSection({
           </div>
         </div>
 
-        {/* Right column — text. `uppercase` dropped from the headline
-            (29 Aug 2026, owner: "Text should be sentence case not all
-            caps") — the copy in founderSection.ts was already typed
-            sentence-case ("The story" / "behind KIBO."); `uppercase` was
-            overriding that with all-caps, same fix already applied to
-            Supply/Long Run/We Started by Listening's headlines earlier
-            this project. Plain `lg:pl-16` — text left-aligns by default
-            block flow, no flex/items trick needed on the right side of
-            a divider, same as Listening's own text column now. */}
-        {/* Mobile centering fix, 31 Aug 2026 — same bug and fix as
-            WeStartedByListeningSection's own text column (owner: "the
-            text is left aligned... does not look good," said about both
-            this section and that one). `items-center text-center` below
-            `lg`, `lg:items-start lg:text-left` restores the exact
-            original desktop reading direction unchanged. */}
-        <div className="flex flex-col items-center justify-center gap-6 text-center lg:items-start lg:pl-16 lg:text-left">
-          <div className="flex flex-col items-center gap-6 lg:items-start">
-            {/* Top dash reintroduced (30 Aug 2026, owner: "introduce that
-                same horizontal line anchor, anchoring pattern if you can"
-                — referring to Custom/Tiruppur's dash-above-headline
-                device). The paragraph 1/2 dash below stays too — this
-                section carries two dashes, matching that same anchoring
-                pattern. */}
-            <span aria-hidden="true" className="h-px w-9 bg-sage-green/60" />
-
-            {/* `text-h2` (30px), weight/tracking matched to Supply's
-                headline, `font-bold leading-[1.1] tracking-tight`
-                (30 Aug 2026, owner: "these fonts should look the same as
-                you build your market, we build the supply behind it"). */}
-            <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
-              <span className="block">{copy.founderHeadlineLine1}</span>
-              <span className="block">
-                {headlineLine2Prefix}
-                <span className="text-sage-green">KIBO</span>
-              </span>
-            </h2>
-
-            {/* `text-body` (15px). Dash inserted after the first
-                paragraph — Listening has exactly one dash, between its
-                two paragraphs; Founder has three paragraphs rather than
-                two, so the same "one paragraph, then a dash, then the
-                rest" rhythm lands here, between paragraph 1 and 2. */}
-            {/* `items-center lg:items-start` added, 31 Aug 2026 (owner,
-                testing live: "under 'I set out to build something on my
-                own,' the horizontal line needs to be centered, it's
-                currently on the left side") — this inner wrapper had no
-                alignment override of its own, unlike its two ancestors
-                (both already fixed earlier this same pass); a flex
-                column with no `items-*` defaults to `stretch`, which for
-                a fixed-width child like the `w-9` dash (or a `max-w-sm`-
-                capped paragraph) resolves to flush-left, not centered —
-                the outer centering never actually reached this specific
-                span. */}
-            <div className="flex flex-col items-center gap-4 lg:items-start">
-              <p className="max-w-sm text-body text-charcoal/70">{copy.founderParagraph1}</p>
-              <span aria-hidden="true" className="h-px w-9 bg-charcoal/20" />
-              <p className="max-w-sm text-body text-charcoal/70">{copy.founderParagraph2}</p>
-              <p className="max-w-sm text-body text-charcoal/70">
-                {paragraph3Prefix}
-                {/* `text-sage-green` → `text-sage-green-deep`, 3 Sep
-                    2026 (a real Lighthouse audit measured plain
-                    sage-green at this 15px/normal-weight size at
-                    4.25:1, under WCAG's 4.5:1 minimum) — see
-                    globals.css's own comment on the new token. */}
-                <span className="text-sage-green-deep">KIBO.</span>
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

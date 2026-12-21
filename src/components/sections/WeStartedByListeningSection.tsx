@@ -290,7 +290,7 @@ export function WeStartedByListeningSection({
           box — text naturally left-aligns by default, so hugging the
           divider from the right side needs no flex tricks at all, just
           the padding gap). */}
-      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pb-[2.7rem] sm:px-10 sm:pb-[3.375rem] lg:grid-cols-[1.4fr_1fr] lg:gap-0">
+      <div className="mx-auto flex w-full max-w-[1728px] flex-col items-center gap-10 px-6 pb-[2.7rem] sm:gap-12 sm:px-10 sm:pb-[3.375rem]">
         {/* Left column — video placeholder. Light diagonal-hatch fill
             (matching the mockup) via a repeating linear-gradient of
             thin charcoal-tinted stripes over the section's own
@@ -351,12 +351,65 @@ export function WeStartedByListeningSection({
             visibly lighter than the site's other accent lines, most of
             which sit at `/20` (e.g. this page's own paragraph dash a
             few lines below). Bumped to match. */}
-        <div className="relative lg:pr-16">
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 hidden w-px bg-charcoal/20 lg:block"
-          />
-          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-full">
+        {/* Layout changed 21 Dec 2026 (owner, after the video was enlarged to
+            play in place): text now sits ABOVE the video at every width, single
+            centred column, no divider; the video is centred below it. */}
+        {/* Right column — text. Plain `lg:pl-16` gap off the divider;
+            content left-aligns by default block flow, no flex/items
+            trick needed (unlike the old left-side text column, which
+            needed `items-end` specifically to right-hug the divider —
+            hugging from the LEFT side of a right column is just the
+            browser's own default text direction, free). */}
+        {/* Mobile centering fix, 31 Aug 2026, same pass as the video
+            column above (owner: "'We started by listening' is left
+            aligned and it does not really look good") — this column had
+            no alignment override for the stacked (below `lg`) layout at
+            all, so it fell back to the browser's plain left-aligned
+            block flow, inconsistent with the centered eyebrow banner
+            above it and the centered video box next to it.
+            `items-center text-center` below `lg`, `lg:items-start
+            lg:text-left` restores the exact original desktop reading
+            direction (text hugging the divider from the right column's
+            left edge) unchanged. */}
+        <div className="flex w-full flex-col items-center justify-center gap-6 text-center">
+          <div className="flex flex-col items-center gap-6">
+            {/* `uppercase` dropped (29 Aug 2026, owner: "sentence case",
+                on a screenshot of this all-caps headline) — the copy in
+                ourStory.ts was already typed sentence-case ("We started
+                by" / "listening."); `uppercase` was overriding that with
+                all-caps the whole time, same fix already applied to
+                Supply's and Long Run's headlines earlier this project.
+
+                `text-h2` (30px, revised type scale) replacing
+                `text-4xl sm:text-5xl` — font case 1.png names "We started
+                by listening." explicitly as "H2, sentence case."
+
+                Weight/tracking matched to Supply's headline, `font-bold
+                leading-[1.1] tracking-tight` (30 Aug 2026, owner: "these
+                fonts should look the same as you build your market, we
+                build the supply behind it").
+
+                Second line sage-green, same day, same conversation
+                (owner: "change 'listening' to the green grey sage,
+                just like 'we build the supply behind it'") — matches
+                Supply's own two-tone headline treatment (plain line +
+                sage-green line); `LISTENING_HEADLINE_LINE_2` is already
+                just the single word "listening" on its own line, so no
+                further split was needed. */}
+            <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
+              <span className="block">{copy.listeningHeadlineLine1}</span>
+              <span className="block text-sage-green">{copy.listeningHeadlineLine2}</span>
+            </h2>
+
+            <p className="max-w-xl text-body text-charcoal/70">{copy.listeningParagraph1}</p>
+
+            <span aria-hidden="true" className="h-px w-9 bg-charcoal/20" />
+
+            <p className="max-w-xl text-body text-charcoal/70">{copy.listeningParagraph2}</p>
+          </div>
+        </div>
+        <div className="relative w-full max-w-3xl">
+          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-background">
             {/* Media slot made Sanity-editable, 30 Aug 2026 — same
                 image/video/placeholder branching Hero.tsx already uses.
                 Not autoplaying/looping even in video mode (unlike
@@ -432,60 +485,6 @@ export function WeStartedByListeningSection({
           </div>
         </div>
 
-        {/* Right column — text. Plain `lg:pl-16` gap off the divider;
-            content left-aligns by default block flow, no flex/items
-            trick needed (unlike the old left-side text column, which
-            needed `items-end` specifically to right-hug the divider —
-            hugging from the LEFT side of a right column is just the
-            browser's own default text direction, free). */}
-        {/* Mobile centering fix, 31 Aug 2026, same pass as the video
-            column above (owner: "'We started by listening' is left
-            aligned and it does not really look good") — this column had
-            no alignment override for the stacked (below `lg`) layout at
-            all, so it fell back to the browser's plain left-aligned
-            block flow, inconsistent with the centered eyebrow banner
-            above it and the centered video box next to it.
-            `items-center text-center` below `lg`, `lg:items-start
-            lg:text-left` restores the exact original desktop reading
-            direction (text hugging the divider from the right column's
-            left edge) unchanged. */}
-        <div className="flex flex-col items-center justify-center gap-6 text-center lg:items-start lg:pl-16 lg:text-left">
-          <div className="flex flex-col items-center gap-6 lg:items-start">
-            {/* `uppercase` dropped (29 Aug 2026, owner: "sentence case",
-                on a screenshot of this all-caps headline) — the copy in
-                ourStory.ts was already typed sentence-case ("We started
-                by" / "listening."); `uppercase` was overriding that with
-                all-caps the whole time, same fix already applied to
-                Supply's and Long Run's headlines earlier this project.
-
-                `text-h2` (30px, revised type scale) replacing
-                `text-4xl sm:text-5xl` — font case 1.png names "We started
-                by listening." explicitly as "H2, sentence case."
-
-                Weight/tracking matched to Supply's headline, `font-bold
-                leading-[1.1] tracking-tight` (30 Aug 2026, owner: "these
-                fonts should look the same as you build your market, we
-                build the supply behind it").
-
-                Second line sage-green, same day, same conversation
-                (owner: "change 'listening' to the green grey sage,
-                just like 'we build the supply behind it'") — matches
-                Supply's own two-tone headline treatment (plain line +
-                sage-green line); `LISTENING_HEADLINE_LINE_2` is already
-                just the single word "listening" on its own line, so no
-                further split was needed. */}
-            <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
-              <span className="block">{copy.listeningHeadlineLine1}</span>
-              <span className="block text-sage-green">{copy.listeningHeadlineLine2}</span>
-            </h2>
-
-            <p className="max-w-sm text-body text-charcoal/70">{copy.listeningParagraph1}</p>
-
-            <span aria-hidden="true" className="h-px w-9 bg-charcoal/20" />
-
-            <p className="max-w-sm text-body text-charcoal/70">{copy.listeningParagraph2}</p>
-          </div>
-        </div>
       </div>
     </section>
   );
