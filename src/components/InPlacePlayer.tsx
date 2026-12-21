@@ -19,8 +19,9 @@ import { useEffect, useRef, useState } from "react";
 //    component, so it cannot hold this state) — see TiruppurStorySection.
 //
 // Nothing loads from YouTube until play is pressed (same privacy/perf
-// behaviour as the old modal). The video pauses whenever the slot scrolls
-// mostly out of view, so sound never plays unseen.
+// behaviour as the old modal). When the slot scrolls mostly out of view the
+// video pauses and is hidden again (original picture + play button back);
+// the iframe stays mounted, so pressing play resumes where it stopped.
 //
 // Renders NOTHING when there's no YouTube ID (a play button that does
 // nothing reads as a broken site).
@@ -35,9 +36,21 @@ export function InPlacePlayer({
   /** Accessible title for the embedded player (iframe `title`). */
   title: string;
 }) {
+  // `loaded`: the YouTube iframe has been created (after the first press of
+  // play) and stays mounted so playback position is remembered.
+  // `playing`: the video is currently shown in the slot. When the visitor
+  // scrolls away it is paused and hidden, so the slot shows the original
+  // picture + play button again; pressing play resumes where it stopped.
+  const [loaded, setLoaded] = useState(false);
   const [playing, setPlaying] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  const command = (func: "playVideo" | "pauseVideo") =>
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args: [] }),
+      "*",
+    );
 
   // Tell the surrounding banner (if any) to grow / shrink.
   useEffect(() => {
@@ -57,10 +70,8 @@ export function InPlacePlayer({
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
-          iframeRef.current?.contentWindow?.postMessage(
-            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-            "*",
-          );
+          command("pauseVideo");
+          setPlaying(false);
         }
       },
       { threshold: 0.2 },
@@ -72,29 +83,47 @@ export function InPlacePlayer({
   if (!youtubeId) return null;
 
   // `window` is only touched after a click, i.e. on the client.
-  const src = playing
+  const src = loaded
     ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&color=white&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`
     : "";
+
+  function handlePlay() {
+    if (loaded) {
+      // Already created: just bring it back and resume from where it paused.
+      setPlaying(true);
+      command("playVideo");
+    } else {
+      setLoaded(true);
+      setPlaying(true);
+    }
+  }
 
   return (
     <div
       ref={rootRef}
       className={playing ? "absolute inset-0 z-10 flex items-center justify-center bg-black" : "contents"}
     >
-      {playing ? (
+      {loaded && (
         <iframe
           ref={iframeRef}
           src={src}
           title={title}
-          className="aspect-video h-full max-w-full border-0"
+          tabIndex={playing ? 0 : -1}
+          aria-hidden={!playing}
+          className={
+            playing
+              ? "aspect-video h-full max-w-full border-0"
+              : "pointer-events-none absolute left-0 top-0 h-px w-px border-0 opacity-0"
+          }
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
-      ) : (
+      )}
+      {!playing && (
         <button
           type="button"
-          onClick={() => setPlaying(true)}
+          onClick={handlePlay}
           aria-label={`Play video — ${label}`}
           className="relative flex h-12 w-12 items-center justify-center rounded-full bg-background shadow-md transition-transform hover:scale-105"
         >
