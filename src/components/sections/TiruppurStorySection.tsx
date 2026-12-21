@@ -3,7 +3,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { LazyBackgroundVideo } from "@/components/LazyBackgroundVideo";
 import { LazyMount } from "@/components/LazyMount";
-import { YouTubePlayButton } from "@/components/YouTubePlayButton";
+import { InPlacePlayer } from "@/components/InPlacePlayer";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 import { TIRUPPUR_PHOTO } from "@/lib/tiruppurSection";
 
@@ -282,7 +282,17 @@ export function TiruppurStorySection({
           height of the video itself") — was `h-[85vh] min-h-[600px]`;
           both scaled down by the same ratio (60/85 ≈ 0.71) so the
           min-height safety net for short viewports stays proportional. */}
-      <div className="relative h-[60vh] min-h-[420px] w-full overflow-hidden">
+      {/* `data-banner` + `data-playing` (21 Dec 2026): InPlacePlayer flips
+          `data-playing` when the video starts; the gradient + text panel
+          below fade out and the video plays in place, centred on black at
+          the banner's own height (owner, 21 Dec: this footage is not
+          high-res, so it must not be blown up, and part of the page
+          should stay visible). Only on phones, where a tall black band
+          would look odd, does the banner shrink to a 16:9 height. */}
+      <div
+        data-banner
+        className="group/banner relative h-[max(26.25rem,60vh)] w-full overflow-hidden transition-[height] duration-700 ease-in-out max-lg:data-[playing=true]:h-[56.25vw]"
+      >
         {/* Media slot made Sanity-editable, 30 Aug 2026 — same
             image/video toggle as Listening/Founder, with one difference:
             the Ken Burns pan (ambient motion standing in for a real
@@ -379,7 +389,7 @@ export function TiruppurStorySection({
             frame. */}
         {youtubeId && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <YouTubePlayButton
+            <InPlacePlayer
               youtubeId={youtubeId}
               label="Where apparel runs deep"
               title={videoTitle}
@@ -405,7 +415,7 @@ export function TiruppurStorySection({
             part of the photo for no reason. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 hidden bg-gradient-to-l from-black/75 via-black/35 via-45% to-transparent to-55% lg:block"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-black/75 via-black/35 via-45% to-transparent to-55% transition-opacity duration-500 group-data-[playing=true]/banner:opacity-0 lg:block"
         />
 
         {/* Translucent overlay panel — `lg` and up only, 31 Aug 2026 (see
@@ -436,7 +446,7 @@ export function TiruppurStorySection({
             just below this section), the same "stack instead of
             overlay" fix already applied to Supply's row and Listening's
             two-column split earlier this same pass. */}
-        <div className="absolute inset-y-0 right-0 hidden w-full max-w-[20.16rem] flex-col justify-center bg-background/70 p-[2.1rem] text-right backdrop-blur-md lg:flex">
+        <div className="absolute inset-y-0 right-0 hidden w-full max-w-[20.16rem] flex-col justify-center bg-background/70 p-[2.1rem] text-right backdrop-blur-md transition-opacity duration-500 group-data-[playing=true]/banner:pointer-events-none group-data-[playing=true]/banner:opacity-0 lg:flex">
           {panelBody}
         </div>
       </div>

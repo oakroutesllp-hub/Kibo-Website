@@ -2,7 +2,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { LazyMount } from "@/components/LazyMount";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
-import { YouTubePlayButton } from "@/components/YouTubePlayButton";
+import { InPlacePlayer } from "@/components/InPlacePlayer";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 
 // Genuinely deferred, 10 Sep 2026 (mobile performance pass) — see
@@ -207,7 +207,7 @@ export function FounderSection({
           previously-tuned desktop/tablet spacing exactly as it was —
           this is a mobile-only reduction, not a re-tuning of the whole
           section. */}
-      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pt-[5.4rem] pb-10 sm:px-10 sm:pt-[6.75rem] sm:pb-[6.75rem] lg:grid-cols-2 lg:gap-0">
+      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pt-[5.4rem] pb-10 sm:px-10 sm:pt-[6.75rem] sm:pb-[6.75rem] lg:grid-cols-[1.4fr_1fr] lg:gap-0">
         {/* Left column — founder photo placeholder, click-to-play.
             `lg:pr-16` — mirrors Listening's own left (video) column
             exactly. `ml-auto` on the box hugs the divider-side boundary,
@@ -252,7 +252,7 @@ export function FounderSection({
             aria-hidden="true"
             className="absolute inset-y-0 right-0 hidden w-px bg-charcoal/20 lg:block"
           />
-          <div className="relative mx-auto flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-[70%]">
+          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-full">
             {/* Media slot made Sanity-editable, 30 Aug 2026 — same
                 image/video/placeholder branching as Listening's own
                 column. This is the one section where a real video shoot
@@ -277,19 +277,19 @@ export function FounderSection({
                     src={media.images[0].url}
                     alt={media.images[0].alt}
                     fill
-                    sizes="(min-width: 1024px) 577px, 100vw"
+                    sizes="(min-width: 1024px) 58vw, 100vw"
                     className="object-cover"
                   />
                 }
               >
-                <MediaCarousel images={media.images} sizes="(min-width: 1024px) 577px, 100vw" intervalSeconds={carouselSeconds} />
+                <MediaCarousel images={media.images} sizes="(min-width: 1024px) 58vw, 100vw" intervalSeconds={carouselSeconds} />
               </LazyMount>
             ) : media?.type === "image" ? (
               // `sizes` (2 Sep 2026, performance pass) — same panel
               // shape as WeStartedByListeningSection.tsx's own image
               // (see that file's comment); was missing, defaulting to
               // `100vw`.
-              <Image src={media.url} alt={media.alt} fill sizes="(min-width: 1024px) 577px, 100vw" className="object-cover" />
+              <Image src={media.url} alt={media.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
             ) : (
               <MediaPlaceholder
                 label="The Person Behind KIBO — image/video placeholder"
@@ -303,7 +303,7 @@ export function FounderSection({
                 comment — reduced from the original 51.2px/19.2px, owner:
                 "video play buttons need to be smaller"). */}
             {/* Wired up 19 Dec 2026 — see WeStartedByListeningSection.tsx. */}
-            <YouTubePlayButton
+            <InPlacePlayer
               youtubeId={youtubeId}
               label="The Person Behind KIBO"
               title={videoTitle}

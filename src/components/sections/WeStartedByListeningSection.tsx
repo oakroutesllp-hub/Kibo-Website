@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { LazyMount } from "@/components/LazyMount";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { BackToHomeLink } from "@/components/BackToHomeLink";
-import { YouTubePlayButton } from "@/components/YouTubePlayButton";
+import { InPlacePlayer } from "@/components/InPlacePlayer";
 import type { Media, OurStoryCopyContent } from "@/lib/content";
 
 // Genuinely deferred, 10 Sep 2026 (mobile performance pass) — unlike
@@ -182,7 +182,7 @@ export function WeStartedByListeningSection({
           video sat on the right). Same box-model-mirroring principle as
           before, just flipped: this column now uses the EXACT same
           wrapper/box mechanism the video column below uses (`lg:pr-16`
-          wrapper, `lg:border-r`, box `lg:ml-auto lg:w-[70%]`) — since
+          wrapper, `lg:border-r`, box `lg:ml-auto lg:w-full`) — since
           the geometry is identical, this box's own left edge lands
           exactly on the video's left edge, by construction, with no
           separate tuning needed. `text-left` inside that box (was
@@ -290,7 +290,7 @@ export function WeStartedByListeningSection({
           box — text naturally left-aligns by default, so hugging the
           divider from the right side needs no flex tricks at all, just
           the padding gap). */}
-      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pb-[2.7rem] sm:px-10 sm:pb-[3.375rem] lg:grid-cols-2 lg:gap-0">
+      <div className="mx-auto grid w-full max-w-[1728px] grid-cols-1 gap-12 px-6 pb-[2.7rem] sm:px-10 sm:pb-[3.375rem] lg:grid-cols-[1.4fr_1fr] lg:gap-0">
         {/* Left column — video placeholder. Light diagonal-hatch fill
             (matching the mockup) via a repeating linear-gradient of
             thin charcoal-tinted stripes over the section's own
@@ -326,7 +326,7 @@ export function WeStartedByListeningSection({
             instead of centering it; `w-[70%]` was also the *desktop*
             proportion (sized to look right splitting a row with text
             next to it), too small once it's the only thing on the row.
-            `mx-auto` below `lg`, `lg:ml-auto lg:w-[70%]` restores the
+            `mx-auto` below `lg`, `lg:ml-auto lg:w-full` restores the
             exact original desktop box (position and size both) — only
             the mobile/tablet state changes.
 
@@ -356,7 +356,7 @@ export function WeStartedByListeningSection({
             aria-hidden="true"
             className="absolute inset-y-0 right-0 hidden w-px bg-charcoal/20 lg:block"
           />
-          <div className="relative mx-auto flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-[70%]">
+          <div className="relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-charcoal/10 bg-background lg:ml-auto lg:w-full">
             {/* Media slot made Sanity-editable, 30 Aug 2026 — same
                 image/video/placeholder branching Hero.tsx already uses.
                 Not autoplaying/looping even in video mode (unlike
@@ -383,12 +383,12 @@ export function WeStartedByListeningSection({
                     src={media.images[0].url}
                     alt={media.images[0].alt}
                     fill
-                    sizes="(min-width: 1024px) 577px, 100vw"
+                    sizes="(min-width: 1024px) 58vw, 100vw"
                     className="object-cover"
                   />
                 }
               >
-                <MediaCarousel images={media.images} sizes="(min-width: 1024px) 577px, 100vw" intervalSeconds={carouselSeconds} />
+                <MediaCarousel images={media.images} sizes="(min-width: 1024px) 58vw, 100vw" intervalSeconds={carouselSeconds} />
               </LazyMount>
             ) : media?.type === "image" ? (
               // `sizes` (2 Sep 2026, performance pass) — this panel is
@@ -396,7 +396,7 @@ export function WeStartedByListeningSection({
               // `max-w-[1728px]` (≈577px at desktop), full width below
               // `lg`; was missing, defaulting to `100vw` at every
               // breakpoint including desktop.
-              <Image src={media.url} alt={media.alt} fill sizes="(min-width: 1024px) 577px, 100vw" className="object-cover" />
+              <Image src={media.url} alt={media.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
             ) : (
               <MediaPlaceholder
                 label="We Started by Listening — image/video placeholder"
@@ -424,7 +424,7 @@ export function WeStartedByListeningSection({
                 soon"). Same size/position as before; now opens the
                 YouTube video, and renders nothing at all when no
                 YouTube link is set in Sanity. */}
-            <YouTubePlayButton
+            <InPlacePlayer
               youtubeId={youtubeId}
               label="We Started by Listening"
               title={videoTitle}
