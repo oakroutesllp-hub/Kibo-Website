@@ -62,22 +62,53 @@ export function InPlacePlayer({
     };
   }, [playing]);
 
-  // Pause when the slot is scrolled mostly out of view.
+  // Pause and hide when the VISITOR SCROLLS the slot mostly out of view.
+  //
+  // Driven by real scroll events only — not an IntersectionObserver — and
+  // never while fullscreen or right after a resize/rotation. Reported
+  // 21 Dec 2026: on a phone, rotating to landscape to fill the screen with
+  // the video re-laid-out the page behind it, the slot briefly counted as
+  // "out of view", the player was hidden and the visitor was left on a
+  // black screen with no way back. Rotation and fullscreen are not scrolling.
   useEffect(() => {
     if (!playing) return;
     const el = rootRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          command("pauseVideo");
-          setPlaying(false);
-        }
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    let suppressUntil = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    const fullscreen = () => Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement);
+    const quiet = () => {
+      suppressUntil = Date.now() + 2000;
+      clearTimeout(timer);
+    };
+    const check = () => {
+      if (fullscreen() || Date.now() < suppressUntil) return;
+      const r = el.getBoundingClientRect();
+      const shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (r.height > 0 && shown / r.height < 0.2) {
+        command("pauseVideo");
+        setPlaying(false);
+      }
+    };
+    const onScroll = () => {
+      if (Date.now() < suppressUntil) return;
+      clearTimeout(timer);
+      timer = setTimeout(check, 300);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", quiet);
+    window.addEventListener("orientationchange", quiet);
+    document.addEventListener("fullscreenchange", quiet);
+    document.addEventListener("webkitfullscreenchange", quiet);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", quiet);
+      window.removeEventListener("orientationchange", quiet);
+      document.removeEventListener("fullscreenchange", quiet);
+      document.removeEventListener("webkitfullscreenchange", quiet);
+    };
   }, [playing]);
 
   if (!youtubeId) return null;
