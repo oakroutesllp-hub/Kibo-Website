@@ -82,6 +82,16 @@ export function InPlacePlayer({
       suppressUntil = Date.now() + 2000;
       clearTimeout(timer);
     };
+    // Phones fire `resize` while scrolling too (the address bar hides and
+    // shows, changing height only), which suppressed every scroll and so the
+    // video never paused (reported 22 Dec 2026). Only a WIDTH change means a
+    // rotation or a real window resize.
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      quiet();
+    };
     const check = () => {
       if (fullscreen() || Date.now() < suppressUntil) return;
       const r = el.getBoundingClientRect();
@@ -97,14 +107,14 @@ export function InPlacePlayer({
       timer = setTimeout(check, 300);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", quiet);
+    window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", quiet);
     document.addEventListener("fullscreenchange", quiet);
     document.addEventListener("webkitfullscreenchange", quiet);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", quiet);
+      window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", quiet);
       document.removeEventListener("fullscreenchange", quiet);
       document.removeEventListener("webkitfullscreenchange", quiet);
