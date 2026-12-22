@@ -62,6 +62,45 @@ export function InPlacePlayer({
     };
   }, [playing]);
 
+  // Show the original picture again as soon as the video FINISHES, rather
+  // than leaving its last frame in the slot (22 Dec 2026, owner). Pressing
+  // play afterwards starts from the beginning. The YouTube player reports its
+  // state by postMessage once it has been sent a "listening" handshake (see
+  // the iframe's `onLoad`); state 0 means ended. If it ends while fullscreen,
+  // wait for the visitor to leave fullscreen — hiding the iframe under them
+  // would show a black screen.
+  useEffect(() => {
+    if (!playing) return;
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    const fullscreen = () => Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement);
+    let ended = false;
+    const finish = () => {
+      if (ended && !fullscreen()) setPlaying(false);
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== iframeRef.current?.contentWindow || typeof e.data !== "string") return;
+      let data: { event?: string; info?: number | { playerState?: number } | null };
+      try {
+        data = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      const state =
+        data.event === "onStateChange" ? data.info : typeof data.info === "object" ? data.info?.playerState : undefined;
+      if (typeof state !== "number") return;
+      ended = state === 0;
+      finish();
+    };
+    window.addEventListener("message", onMessage);
+    document.addEventListener("fullscreenchange", finish);
+    document.addEventListener("webkitfullscreenchange", finish);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      document.removeEventListener("fullscreenchange", finish);
+      document.removeEventListener("webkitfullscreenchange", finish);
+    };
+  }, [playing]);
+
   // Pause and hide when the VISITOR SCROLLS the slot mostly out of view.
   //
   // Driven by real scroll events only — not an IntersectionObserver — and
@@ -81,6 +120,7 @@ export function InPlacePlayer({
     const quiet = () => {
       suppressUntil = Date.now() + 2000;
       clearTimeout(timer);
+      timer = undefined;
     };
     // Phones fire `resize` while scrolling too (the address bar hides and
     // shows, changing height only), which suppressed every scroll and so the
@@ -93,6 +133,7 @@ export function InPlacePlayer({
       quiet();
     };
     const check = () => {
+      timer = undefined;
       if (fullscreen() || Date.now() < suppressUntil) return;
       const r = el.getBoundingClientRect();
       const shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
@@ -102,9 +143,10 @@ export function InPlacePlayer({
       }
     };
     const onScroll = () => {
-      if (Date.now() < suppressUntil) return;
-      clearTimeout(timer);
-      timer = setTimeout(check, 300);
+      // Throttled, not debounced: a quick scroll away and straight back
+      // never pauses long enough for a debounce to fire.
+      if (Date.now() < suppressUntil || timer !== undefined) return;
+      timer = setTimeout(check, 150);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -155,6 +197,12 @@ export function InPlacePlayer({
             playing
               ? "aspect-video h-full max-w-full border-0"
               : "pointer-events-none absolute left-0 top-0 h-px w-px border-0 opacity-0"
+          }
+          onLoad={() =>
+            iframeRef.current?.contentWindow?.postMessage(
+              JSON.stringify({ event: "listening", id: youtubeId, channel: "widget" }),
+              "*",
+            )
           }
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen

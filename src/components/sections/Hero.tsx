@@ -39,8 +39,12 @@ export function Hero({
   carouselSeconds?: number;
 }) {
   return (
-    <section id="hero" className="relative h-dvh min-h-[32rem] w-full overflow-hidden">
-      <div className="absolute inset-x-0 bottom-0 top-[var(--nav-h,2.9rem)] sm:top-[var(--nav-h,3.7rem)]">
+    <section id="hero" className="relative h-[calc(100dvh-var(--nav-h,2.9rem))] min-h-[32rem] w-full overflow-hidden sm:h-[calc(100dvh-var(--nav-h,3.7rem))]">
+      {/* The nav sits in normal flow above this section, so the hero is one
+          screen minus the nav (--nav-h, set by Nav.tsx) and the media fills
+          it from the top. Offsetting the media by --nav-h as well left a
+          white gap (22 Dec 2026, owner). */}
+      <div className="absolute inset-0">
         {content.heroMedia?.type === "video" ? (
           <video
             src={content.heroMedia.url}

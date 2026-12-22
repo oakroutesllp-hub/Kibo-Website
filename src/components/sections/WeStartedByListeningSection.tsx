@@ -396,9 +396,9 @@ export function WeStartedByListeningSection({
                 sage-green line); `LISTENING_HEADLINE_LINE_2` is already
                 just the single word "listening" on its own line, so no
                 further split was needed. */}
-            <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
-              <span className="block">{copy.listeningHeadlineLine1}</span>
-              <span className="block text-sage-green">{copy.listeningHeadlineLine2}</span>
+            <h2 className="whitespace-nowrap text-h3 sm:text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
+              <span>{copy.listeningHeadlineLine1}</span>{" "}
+              <span className="text-sage-green">{copy.listeningHeadlineLine2}</span>
             </h2>
 
             <p className="max-w-xl text-body text-charcoal/70">{copy.listeningParagraph1}</p>

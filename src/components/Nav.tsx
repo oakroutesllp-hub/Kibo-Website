@@ -108,7 +108,7 @@ export function Nav({ settings }: { settings: SiteSettingsContent }) {
   return (
     <header
       ref={headerRef}
-      className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-40 border-b border-charcoal/8 bg-background`}
+      className={`sticky inset-x-0 top-0 z-40 border-b border-charcoal/8 bg-background`}
     >
       {/*
         Opacity increased (30 Aug 2026, owner: "has to be a little more
