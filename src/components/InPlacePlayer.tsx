@@ -94,52 +94,6 @@ export function InPlacePlayer({
     };
   }, [playing]);
 
-  // Turn full screen sideways on phones (24 Dec 2026, owner). Held upright,
-  // full screen shows the video as a narrow strip with YouTube's captions far
-  // below it at the bottom of the screen. While OUR player is the full-screen
-  // element, ask the browser for landscape. The hold is only temporary: as soon
-  // as the motion sensor shows the visitor has turned the phone sideways, it
-  // is released so turning back upright works (owner: it "still stays
-  // sideways"). It is also released on leaving full screen. Android Chrome
-  // supports this; iPhone Safari does not and is left unchanged.
-  // Desktop browsers reject the request, which is ignored.
-  useEffect(() => {
-    if (!playing) return;
-    const doc = document as Document & { webkitFullscreenElement?: Element | null };
-    const orientation = window.screen.orientation as ScreenOrientation & {
-      lock?: (value: "landscape") => Promise<void>;
-    };
-    let locked = false;
-    // Left/right tilt beyond 60 degrees means the phone is being held sideways.
-    const onTilt = (e: DeviceOrientationEvent) => {
-      if (Math.abs(e.gamma ?? 0) > 60) release();
-    };
-    const release = () => {
-      window.removeEventListener("deviceorientation", onTilt);
-      if (!locked) return;
-      locked = false;
-      orientation.unlock();
-    };
-    const apply = () => {
-      const element = doc.fullscreenElement ?? doc.webkitFullscreenElement;
-      if (element && element === iframeRef.current) {
-        locked = true;
-        orientation
-          ?.lock?.("landscape")
-          .then(() => window.addEventListener("deviceorientation", onTilt))
-          .catch(() => {});
-      } else {
-        release();
-      }
-    };
-    const events = ["fullscreenchange", "webkitfullscreenchange"] as const;
-    events.forEach((name) => document.addEventListener(name, apply));
-    return () => {
-      events.forEach((name) => document.removeEventListener(name, apply));
-      release();
-    };
-  }, [playing]);
-
   // Show the original picture again as soon as the video FINISHES, rather
   // than leaving its last frame in the slot (22 Dec 2026, owner). Pressing
   // play afterwards starts from the beginning. The YouTube player reports its
