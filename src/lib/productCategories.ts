@@ -189,7 +189,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       { label: "GSM", value: "100–160" },
       {
         label: "Fabric",
-        value: "Poplin, Oxford, Twill, Cotton-Linen, Poly-Cotton, Cotton, Polyester",
+        value: "100% Cotton, Poly-Cotton, Polyester",
       },
       { label: "Sizes", value: "XS–4XL" },
     ],

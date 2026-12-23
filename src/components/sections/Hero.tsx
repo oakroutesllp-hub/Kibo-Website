@@ -93,10 +93,10 @@ export function Hero({
           supporting line and button read cleanly over the moving footage. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-background via-background/85 via-35% to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[13.5rem] bg-gradient-to-t from-background via-background/90 via-[68%] to-transparent sm:h-[11rem]"
       />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1728px] flex-col items-center justify-end px-6 pb-[4.25rem] text-center sm:px-10 sm:pb-5">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1728px] flex-col items-center justify-end px-6 pb-[4rem] text-center sm:px-10 sm:pb-2">
         {/* Eyebrow removed (29 Aug 2026, owner: "B2B Apparel Export —
             India to Africa - remove this"). */}
         {/* `text-h1` (40px, 29 Aug 2026) — the one "primary page heading"
@@ -111,7 +111,7 @@ export function Hero({
             small as per our template") — one step down from `text-h1`
             (40px) on the site's own named scale; `sm:text-h1` restores
             the original desktop size unchanged. */}
-        <h1 className="mt-3 max-w-none whitespace-nowrap text-h3 font-semibold text-charcoal sm:text-h2">
+        <h1 className="mt-3 max-w-none whitespace-nowrap text-h3 font-bold text-charcoal sm:text-h2">
           {content.heroHeading}
         </h1>
 
@@ -127,7 +127,7 @@ export function Hero({
             `text-charcoal` too — a semibold weight at 70% opacity reads
             muddier than the plain-weight version did, undercutting the
             point of bumping this up for more presence. */}
-        <p className="mt-1 max-w-xl text-body font-normal text-charcoal/75 sm:text-h3">
+        <p className="mt-1 max-w-xl text-support font-normal text-charcoal/75 sm:text-body">
           {content.heroSubheading}
         </p>
 
@@ -168,7 +168,7 @@ export function Hero({
             four values this replaces). */}
         <Link
           href="/products"
-          className="group mt-6 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-support font-semibold tracking-[0.16em] text-background transition-colors hover:bg-green-gray-deep active:bg-green-gray-deep"
+          className="group mt-3 inline-flex items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-support font-semibold tracking-[0.16em] text-background transition-colors hover:bg-green-gray-deep active:bg-green-gray-deep"
         >
           View products
           {/* Drawn SVG chevron replacing the plain "→" character, 31 Aug
