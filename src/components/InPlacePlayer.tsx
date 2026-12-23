@@ -62,6 +62,38 @@ export function InPlacePlayer({
     };
   }, [playing]);
 
+  // Keep captions on when the video is expanded (24 Dec 2026, owner: on a
+  // phone, captions showed in place but disappeared in full screen). After
+  // entering or leaving full screen, or rotating, tell the player to load its
+  // caption module and select English again. These two player commands are
+  // not in YouTube's published API, so they may be ignored; needs checking on
+  // a real phone. It also turns captions back on if a viewer switched them
+  // off before expanding.
+  useEffect(() => {
+    if (!playing) return;
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const post = (func: string, args: unknown[]) =>
+      iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    const restore = () => {
+      timers.forEach(clearTimeout);
+      // Twice: the player is still re-laying itself out at the first attempt.
+      timers = [400, 1500].map((delay) =>
+        setTimeout(() => {
+          post("loadModule", ["captions"]);
+          post("setOption", ["captions", "track", { languageCode: "en" }]);
+        }, delay),
+      );
+    };
+    const events = ["fullscreenchange", "webkitfullscreenchange"] as const;
+    events.forEach((name) => document.addEventListener(name, restore));
+    window.addEventListener("orientationchange", restore);
+    return () => {
+      timers.forEach(clearTimeout);
+      events.forEach((name) => document.removeEventListener(name, restore));
+      window.removeEventListener("orientationchange", restore);
+    };
+  }, [playing]);
+
   // Show the original picture again as soon as the video FINISHES, rather
   // than leaving its last frame in the slot (22 Dec 2026, owner). Pressing
   // play afterwards starts from the beginning. The YouTube player reports its
@@ -167,7 +199,7 @@ export function InPlacePlayer({
 
   // `window` is only touched after a click, i.e. on the client.
   const src = loaded
-    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&color=white&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`
+    ? `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&color=white&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`
     : "";
 
   function handlePlay() {
