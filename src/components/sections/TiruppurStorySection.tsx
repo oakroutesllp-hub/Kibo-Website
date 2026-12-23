@@ -291,7 +291,7 @@ export function TiruppurStorySection({
           would look odd, does the banner shrink to a 16:9 height. */}
       <div
         data-banner
-        className="group/banner relative h-[max(26.25rem,60vh)] w-full overflow-hidden transition-[height] duration-700 ease-in-out max-lg:data-[playing=true]:h-[56.25vw]"
+        className="group/banner relative h-[max(26.25rem,60vh)] w-full overflow-hidden transition-[height] duration-700 ease-in-out"
       >
         {/* Media slot made Sanity-editable, 30 Aug 2026 — same
             image/video toggle as Listening/Founder, with one difference:

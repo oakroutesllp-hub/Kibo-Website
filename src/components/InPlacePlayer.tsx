@@ -11,12 +11,12 @@ import { useEffect, useRef, useState } from "react";
 // Two shapes, one component:
 //  - "card" (Founder, Listening): the slot is already a 16:9 frame, so the
 //    video simply fills it.
-//  - "banner" (Tiruppur): the slot is a wide full-bleed banner, wider than
-//    a video. While playing, the banner grows to a 16:9 height, its text
-//    panel fades out, and the video sits centred on black. That resize is
-//    driven by a `data-playing` attribute this component sets on its
-//    nearest `[data-banner]` ancestor (the banner itself is a server
-//    component, so it cannot hold this state) — see TiruppurStorySection.
+//  - "banner" (Tiruppur): the slot is a full-bleed banner of a different
+//    shape from the video. It keeps its size while playing (23 Dec 2026,
+//    owner: it shrank on phones, then grew back). On desktop the video sits
+//    centred on black and the text panel fades out, driven by the
+//    `data-playing` attribute set on the nearest `[data-banner]` ancestor.
+//    Below `lg` the darkened picture shows above and below the video.
 //
 // Nothing loads from YouTube until play is pressed (same privacy/perf
 // behaviour as the old modal). When the slot scrolls mostly out of view the
@@ -184,7 +184,7 @@ export function InPlacePlayer({
   return (
     <div
       ref={rootRef}
-      className={playing ? "absolute inset-0 z-10 flex items-center justify-center bg-black" : "contents"}
+      className={playing ? "absolute inset-0 z-10 flex items-center justify-center bg-black max-lg:in-data-banner:bg-black/70" : "contents"}
     >
       {loaded && (
         <iframe
@@ -195,7 +195,7 @@ export function InPlacePlayer({
           aria-hidden={!playing}
           className={
             playing
-              ? "aspect-video h-full max-w-full border-0"
+              ? "aspect-video h-full max-w-full border-0 max-lg:in-data-banner:h-auto max-lg:in-data-banner:max-h-full max-lg:in-data-banner:w-full"
               : "pointer-events-none absolute left-0 top-0 h-px w-px border-0 opacity-0"
           }
           onLoad={() =>

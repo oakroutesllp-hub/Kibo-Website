@@ -92,7 +92,7 @@ export const sampleSiteSettings: SiteSettingsContent = {
   footerAddress: "Mumbai, Maharashtra, India",
   // Explicit placeholder per the brief — swap for a @kibo-domain address
   // once one exists; not meant to stay a personal/business Gmail long-term.
-  footerEmail: "oakroutesllp@gmail.com",
+  footerEmail: "team@wearkibo.com",
   linkedInUrl: undefined,
   instagramUrl: undefined,
   whatsappNumber: "+91 75065 65454",
