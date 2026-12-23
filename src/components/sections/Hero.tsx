@@ -127,7 +127,7 @@ export function Hero({
             `text-charcoal` too — a semibold weight at 70% opacity reads
             muddier than the plain-weight version did, undercutting the
             point of bumping this up for more presence. */}
-        <p className="mt-1 max-w-xl text-support font-normal text-charcoal/75 sm:text-body">
+        <p className="mt-0.5 max-w-xl text-support font-normal text-charcoal/75 sm:text-body">
           {content.heroSubheading}
         </p>
 
@@ -168,7 +168,7 @@ export function Hero({
             four values this replaces). */}
         <Link
           href="/products"
-          className="group mt-3 inline-flex items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-support font-semibold tracking-[0.16em] text-background transition-colors hover:bg-green-gray-deep active:bg-green-gray-deep"
+          className="group mt-2 inline-flex items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-support font-semibold text-background transition-colors hover:bg-green-gray-deep active:bg-green-gray-deep"
         >
           View products
           {/* Drawn SVG chevron replacing the plain "→" character, 31 Aug
