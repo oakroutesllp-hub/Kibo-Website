@@ -32,7 +32,7 @@ import type {
 // sequence of stills, composed for this section's tall aspect ratio).
 export const sampleHomepage: HomepageContent = {
   heroHeading: "Men's Apparel for African Markets",
-  heroSubheading: "Exported from India.",
+  heroSubheading: "B2B exports from India",
   heroMedia: {
     type: "image",
     url: "/hero/hero-placeholder.jpg",
