@@ -37,6 +37,14 @@ export const homepageType = defineType({
         "Optional — a short video (per the architecture brief's 'cinematic' hero). Takes priority over Hero image and Hero carousel if any are set.",
     }),
     defineField({
+      name: "heroPhoneAnimation",
+      title: "Hero video: iPhone backup (animated GIF or WebP)",
+      type: "file",
+      options: { accept: "image/gif,image/webp" },
+      description:
+        "Shown only on phones that block video (iPhone Low Power Mode). Whenever you change the Hero video, replace this too, or remove it (the phone then shows the Hero image as a still). Keep it under 2 MB. To make one: ezgif.com, 'Video to WebP'.",
+    }),
+    defineField({
       // Carousel option (2 Sep 2026, owner: "in addition to the image
       // or video, I would like to have an option where multiple
       // pictures can be scrolled, like a carousel"). Used only if Hero

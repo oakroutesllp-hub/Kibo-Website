@@ -188,14 +188,21 @@ type RawHomepage = {
   heroSubheading?: string;
   heroMedia?: Image;
   heroVideoUrl?: string;
+  heroPhoneAnimationUrl?: string;
   heroCarousel?: Image[];
   heroAltText?: string;
   seo?: RawSeo;
 };
 
+// The moving picture iPhones show when they refuse to play the cover video.
+function withPhoneAnimation(media: Media, url?: string): Media {
+  return media?.type === "video" && url ? { ...media, phoneAnimation: url } : media;
+}
+
 const homepageQuery = `*[_type == "homepage"][0]{
   heroHeading, heroSubheading, heroMedia,
   "heroVideoUrl": heroVideo.asset->url,
+  "heroPhoneAnimationUrl": heroPhoneAnimation.asset->url,
   heroCarousel,
   heroAltText,
   seo
@@ -226,13 +233,16 @@ export async function getHomepage(): Promise<HomepageContent> {
       // once one is, `resolveHeroMedia` returns non-null and this
       // fallback stops applying automatically, no code change needed.
       heroMedia:
-        resolveMedia(
+        withPhoneAnimation(
+          resolveMedia(
           doc.heroMedia,
           doc.heroVideoUrl,
           doc.heroHeading || "KIBO",
           doc.heroCarousel,
           doc.heroAltText,
         ) ?? sampleHomepage.heroMedia,
+          doc.heroPhoneAnimationUrl,
+        ),
       seo: resolveSeo(doc.seo),
     };
   } catch {

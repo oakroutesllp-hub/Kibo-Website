@@ -32,7 +32,7 @@ export type ContentImage = {
 // resolveMedia's own comment), same value that would've been the
 // image's alt had an image rendered instead.
 export type Media =
-  | { type: "video"; url: string; poster: string | null; alt: string }
+  | { type: "video"; url: string; poster: string | null; alt: string; phoneAnimation?: string }
   | { type: "carousel"; images: { url: string; alt: string }[] }
   | { type: "image"; url: string; alt: string }
   | null;

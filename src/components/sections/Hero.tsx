@@ -1,3 +1,4 @@
+import { HeroVideo } from "@/components/HeroVideo";
 import Image from "next/image";
 import Link from "next/link";
 import { MediaCarousel } from "@/components/MediaCarousel";
@@ -46,8 +47,9 @@ export function Hero({
           white gap (22 Dec 2026, owner). */}
       <div className="absolute inset-0">
         {content.heroMedia?.type === "video" ? (
-          <video
+          <HeroVideo
             src={content.heroMedia.url}
+            phoneAnimation={content.heroMedia.phoneAnimation}
             poster={content.heroMedia.poster ?? undefined}
             aria-label={content.heroMedia.alt || undefined}
             // `object-top` (20 Dec 2026, owner: "the head is getting cut"):
@@ -55,11 +57,7 @@ export function Hero({
             // bottom to fill the box; anchoring to the top means any
             // trimming happens at the bottom (under the white fade)
             // instead of slicing off the models' heads.
-            className="h-full w-full object-cover object-top"
-            autoPlay
-            muted
-            loop
-            playsInline
+            className="hero-video h-full w-full object-cover object-top"
           />
         ) : content.heroMedia?.type === "carousel" ? (
           <MediaCarousel images={content.heroMedia.images} sizes="100vw" intervalSeconds={carouselSeconds} />

@@ -285,3 +285,9 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* Home cover video: no Safari play button (see components/HeroVideo.tsx). */
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
