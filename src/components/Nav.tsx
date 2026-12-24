@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { getVisibleNavLinks, applyNavLabelOverrides } from "@/lib/navigation";
 import { useTalkToKibo } from "@/components/TalkToKiboProvider";
 import type { SiteSettingsContent } from "@/lib/content";
+import { useScrolled } from "@/components/useScrolled";
 
 // Site-wide navigation — Phase 2. Supersedes the logo-only Masthead from
 // Phase 1 (which deliberately reserved this compositional slot without
@@ -80,6 +81,7 @@ export function Nav({ settings }: { settings: SiteSettingsContent }) {
   const navLinks = applyNavLabelOverrides(getVisibleNavLinks(settings.showBlogInNav), settings);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const scrolled = useScrolled();
   const headerRef = useRef<HTMLElement>(null);
   const isHome = pathname === "/";
   // Renamed on destructure — `open` is already this component's own
@@ -108,7 +110,7 @@ export function Nav({ settings }: { settings: SiteSettingsContent }) {
   return (
     <header
       ref={headerRef}
-      className={`sticky inset-x-0 top-0 z-40 border-b border-charcoal/8 bg-background`}
+      className={`sticky inset-x-0 top-0 z-40 border-b bg-background ${scrolled || open ? "border-charcoal/8" : "border-[transparent]"}`}
     >
       {/*
         Opacity increased (30 Aug 2026, owner: "has to be a little more

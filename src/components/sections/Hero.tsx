@@ -40,12 +40,16 @@ export function Hero({
   carouselSeconds?: number;
 }) {
   return (
-    <section id="hero" className="relative h-[calc(100dvh-var(--nav-h,2.9rem))] min-h-[32rem] w-full overflow-hidden sm:h-[calc(100dvh-var(--nav-h,3.7rem))]">
+    <section id="hero" className="relative flex flex-col bg-background h-[calc(100dvh-var(--nav-h,2.9rem))] min-h-[32rem] w-full overflow-hidden sm:h-[calc(100dvh-var(--nav-h,3.7rem))]">
       {/* The nav sits in normal flow above this section, so the hero is one
           screen minus the nav (--nav-h, set by Nav.tsx) and the media fills
           it from the top. Offsetting the media by --nav-h as well left a
           white gap (22 Dec 2026, owner). */}
-      <div className="absolute inset-0">
+      {/* 24 Dec 2026, owner: on phones the white fade "takes away from the
+          details of the apparel", so the picture ends cleanly and the text
+          sits on white below it. Computers keep the fade until the wider
+          cover pictures arrive. */}
+      <div className="relative min-h-0 flex-1 sm:absolute sm:inset-0">
         {content.heroMedia?.type === "video" ? (
           <HeroVideo
             src={content.heroMedia.url}
@@ -91,10 +95,10 @@ export function Hero({
           supporting line and button read cleanly over the moving footage. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[13.5rem] bg-gradient-to-t from-background via-background/90 via-[68%] to-transparent sm:h-[11rem]"
+        className="absolute inset-x-0 bottom-0 hidden h-[11rem] bg-gradient-to-t from-background via-background/90 via-[68%] to-transparent sm:block"
       />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1728px] flex-col items-center justify-end px-6 pb-[4rem] text-center sm:px-10 sm:pb-2">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1728px] shrink-0 flex-col items-center px-6 pb-[4.75rem] text-center sm:h-full sm:shrink sm:justify-end sm:px-10 sm:pb-2">
         {/* Eyebrow removed (29 Aug 2026, owner: "B2B Apparel Export —
             India to Africa - remove this"). */}
         {/* `text-h1` (40px, 29 Aug 2026) — the one "primary page heading"

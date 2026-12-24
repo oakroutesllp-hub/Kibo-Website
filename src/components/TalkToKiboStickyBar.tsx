@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useTalkToKibo } from "@/components/TalkToKiboProvider";
+import { useScrolled } from "@/components/useScrolled";
 
 // Persistent "Talk to KIBO" CTA — mobile half (28 Aug 2026).
 // KIBO_Brand_and_Copy_Direction.md: "in addition to the persistent CTA
@@ -36,13 +37,14 @@ import { useTalkToKibo } from "@/components/TalkToKiboProvider";
 export function TalkToKiboStickyBar({ label }: { label: string }) {
   const { open } = useTalkToKibo();
   const pathname = usePathname();
+  const scrolled = useScrolled();
   const hidden = pathname === "/catalog";
 
   if (hidden) return null;
 
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-charcoal/10 bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:hidden">
+      <div className={`fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:hidden ${scrolled ? "border-charcoal/10" : "border-[transparent]"}`}>
         <button
           type="button"
           onClick={open}
