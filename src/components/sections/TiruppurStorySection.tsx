@@ -415,7 +415,7 @@ export function TiruppurStorySection({
             part of the photo for no reason. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-l from-black/75 via-black/35 via-45% to-transparent to-55% transition-opacity duration-500 group-data-[playing=true]/banner:opacity-0 lg:block"
+          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_left,rgb(0_0_0/0.72)_0%,rgb(0_0_0/0.62)_10%,rgb(0_0_0/0.47)_18%,rgb(0_0_0/0.31)_24%,rgb(0_0_0/0.18)_29%,rgb(0_0_0/0.09)_33%,rgb(0_0_0/0.03)_37%,transparent_42%)] transition-opacity duration-500 group-data-[playing=true]/banner:opacity-0 lg:block"
         />
 
         {/* Translucent overlay panel — `lg` and up only, 31 Aug 2026 (see
