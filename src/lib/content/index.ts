@@ -586,6 +586,7 @@ export async function getTestimonials(): Promise<TestimonialContent[]> {
 // unconfigured, on error, or when nothing's published yet.
 type RawCertification = {
   name: string;
+  description?: string;
   icon?: Image & { alt?: string };
   verificationUrl?: string;
 };
@@ -596,7 +597,7 @@ type RawCertification = {
 // uses. Everything downstream of this query never needs to know the
 // underlying field is still literally called `logo`.
 const certificationsQuery = `*[_type == "certification"] | order(order asc){
-  name, "icon": logo, verificationUrl
+  name, description, "icon": logo, verificationUrl
 }`;
 
 export async function getCertifications(): Promise<CertificationContent[]> {
@@ -610,6 +611,7 @@ export async function getCertifications(): Promise<CertificationContent[]> {
     );
     return docs.map((doc) => ({
       name: doc.name,
+      description: doc.description,
       // `width(200)` — an icon displays even smaller than the old
       // logo-strip size did (see CertificationsSection.tsx), nowhere
       // near the 1600px `resolveImage` callers elsewhere in this file

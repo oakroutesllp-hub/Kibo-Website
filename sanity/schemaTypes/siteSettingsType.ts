@@ -159,7 +159,7 @@ export const siteSettingsType = defineType({
       // same hidden-until-ready pattern as Show Testimonials/Show Blog
       // above.
       name: "showCertifications",
-      title: "Show Certifications on Home",
+      title: "Show Registrations on Home",
       description:
         "OFF (default): the Certifications section doesn't render on Home at all, even if Certification documents exist. Turn this ON once you have real certifications published and are ready for visitors to see them. Also requires at least one Certification document to actually show anything — this toggle alone with zero certifications still shows nothing. Takes effect within about a minute of saving.",
       type: "boolean",
@@ -175,6 +175,7 @@ export const siteSettingsType = defineType({
       // viewer's own screen width; otherwise the row just stays static
       // and centered, same as it always has.
       name: "certificationsScrollSpeed",
+      hidden: true,
       title: "Certifications — auto-scroll speed (seconds per loop)",
       description:
         "Only matters if you have enough certifications that they don't all fit in one row on a visitor's screen — at that point the row scrolls continuously and slowly rather than showing everything cramped or requiring a click. This is how many seconds one full loop takes: a bigger number scrolls slower, a smaller number scrolls faster. Leave blank for the default (30 seconds).",

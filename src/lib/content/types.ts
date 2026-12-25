@@ -198,6 +198,7 @@ export type TestimonialContent = {
 // longer a supported/designed-for state, just a safety net.
 export type CertificationContent = {
   name: string;
+  description?: string;
   icon: ContentImage;
   verificationUrl?: string;
 };

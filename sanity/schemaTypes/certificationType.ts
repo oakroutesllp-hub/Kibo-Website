@@ -61,24 +61,28 @@ import { defineField, defineType } from "sanity";
 // stays visible too, not replaced by the icon.
 export const certificationType = defineType({
   name: "certification",
-  title: "Certification",
+  title: "Registration or membership",
   type: "document",
   fields: [
     defineField({
       name: "name",
-      title: "Certification name",
-      description: 'e.g. "ISO 9001:2015" or "GOTS Certified" — always shown as visible text.',
+      title: "Short name",
+      description: 'e.g. "GST", "IEC" or "AEPC". Shown in bold.',
       type: "string",
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "description",
+      title: "One line explaining it",
+      description: 'Shown under the short name, e.g. "Import Export Code, issued by DGFT".',
+      type: "string",
+    }),
+    defineField({
       name: "logo",
       title: "Icon",
-      description:
-        "A generic icon or badge shape representing this certification (a seal, a checkmark, a shield — whatever reads as \"certified\") — NOT the certifying body's own official logo or trademark, which this business may not be licensed to reproduce. Shown at a small, fixed size next to the certification's name, in a flat single color (not the icon file's own colors) — the file MUST have a transparent background, not just a white one, or it renders as a solid colored square instead of the icon's actual shape (this happened on the very first real upload — if that's what you're seeing live, that's the fix). Ask a Claude Code session to create a simple original icon for this entry if you don't have one, or to strip the background from an existing icon file if it isn't already transparent.",
+      hidden: true,
       type: "image",
       options: { hotspot: true },
-      validation: (rule) => rule.required(),
       fields: [
         defineField({
           name: "alt",
