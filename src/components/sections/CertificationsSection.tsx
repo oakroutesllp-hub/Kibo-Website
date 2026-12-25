@@ -7,9 +7,13 @@ import type { CertificationContent } from "@/lib/content";
 export function CertificationsSection({
   certifications,
   show,
+  heading,
+  note,
 }: {
   certifications: CertificationContent[];
   show: boolean;
+  heading?: string;
+  note?: string;
 }) {
   if (!show || certifications.length === 0) return null;
 
@@ -18,18 +22,20 @@ export function CertificationsSection({
       <div className="mx-[127px] h-px bg-charcoal/10 sm:mx-[279px]" />
       <div className="mx-auto flex w-full max-w-[1728px] flex-col items-center gap-8 px-6 py-12 text-center sm:px-10 sm:py-16">
         <h2 className="text-h2 font-bold leading-[1.1] tracking-tight text-charcoal">
-          Registrations &amp; memberships
+          {heading || "Registrations & memberships"}
         </h2>
         <span aria-hidden="true" className="h-px w-12 bg-charcoal/20" />
-        <ul className="flex w-full max-w-3xl flex-col gap-8 sm:flex-row sm:gap-10">
+        {/* Fixed-width columns, centred as a group: one sits in the middle,
+            two sit either side of the centre line, three fill the row. */}
+        <ul className="flex w-full flex-col items-center gap-8 sm:flex-row sm:flex-wrap sm:items-start sm:justify-center sm:gap-x-8">
           {certifications.map((cert) => (
-            <li key={cert.name} className="flex flex-1 flex-col items-center gap-2">
+            <li key={cert.name} className={`flex w-full max-w-[15rem] flex-col items-center gap-2 ${certifications.length > 3 ? "sm:w-[11rem]" : ""}`}>
               <span className="text-h3 font-bold text-green-gray-deep">{cert.name}</span>
               {cert.description && <span className="max-w-[15rem] text-support text-charcoal/70">{cert.description}</span>}
             </li>
           ))}
         </ul>
-        <p className="text-support text-charcoal/60">Registration details available on request.</p>
+        <p className="text-support text-charcoal/60">{note || "Registration details available on request."}</p>
       </div>
     </section>
   );

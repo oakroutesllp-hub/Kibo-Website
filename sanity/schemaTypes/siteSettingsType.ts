@@ -159,11 +159,23 @@ export const siteSettingsType = defineType({
       // same hidden-until-ready pattern as Show Testimonials/Show Blog
       // above.
       name: "showCertifications",
-      title: "Show Registrations on Home",
+      title: "Show Registrations & memberships section",
       description:
         "OFF (default): the Certifications section doesn't render on Home at all, even if Certification documents exist. Turn this ON once you have real certifications published and are ready for visitors to see them. Also requires at least one Certification document to actually show anything — this toggle alone with zero certifications still shows nothing. Takes effect within about a minute of saving.",
       type: "boolean",
       initialValue: false,
+    }),
+    defineField({
+      name: "registrationsHeading",
+      title: "Registrations section: heading",
+      description: 'Leave blank for "Registrations & memberships".',
+      type: "string",
+    }),
+    defineField({
+      name: "registrationsNote",
+      title: "Registrations section: line underneath",
+      description: 'Leave blank for "Registration details available on request."',
+      type: "string",
     }),
     defineField({
       // 4 Sep 2026, owner: "if we have more certifications than can fit

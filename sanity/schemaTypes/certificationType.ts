@@ -78,6 +78,13 @@ export const certificationType = defineType({
       type: "string",
     }),
     defineField({
+      name: "showOnSite",
+      title: "Show on website",
+      description: "Switch off to hide this one. The others re-centre by themselves. If all are off, the whole section disappears. Press Publish after changing.",
+      type: "boolean",
+      initialValue: true,
+    }),
+    defineField({
       name: "logo",
       title: "Icon",
       hidden: true,
@@ -117,6 +124,7 @@ export const certificationType = defineType({
     },
   ],
   preview: {
-    select: { title: "name", media: "logo" },
+    select: { title: "name", show: "showOnSite" },
+    prepare: ({ title, show }) => ({ title, subtitle: show === false ? "Hidden" : "Showing on website" }),
   },
 });

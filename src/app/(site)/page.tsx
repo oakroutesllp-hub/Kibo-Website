@@ -178,7 +178,7 @@ export default async function Home() {
           the story... and above the footer, not before our story." —
           the very last section on Home, right before the footer
           (rendered by the root layout, not this page). */}
-      <CertificationsSection certifications={certifications} show={settings.showCertifications} />
+      <CertificationsSection certifications={certifications} show={settings.showCertifications} heading={settings.registrationsHeading} note={settings.registrationsNote} />
     </>
   );
 }

@@ -114,6 +114,8 @@ export type SiteSettingsContent = {
   // gets a single field to read, not two to reconcile itself.
   enquiryEmail?: string;
   linkedInUrl?: string;
+  registrationsHeading?: string;
+  registrationsNote?: string;
   instagramUrl?: string;
   whatsappNumber?: string;
   whatsappDigits?: string;

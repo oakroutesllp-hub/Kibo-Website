@@ -395,6 +395,8 @@ type RawSiteSettings = {
   footerEmail?: string;
   enquiryEmail?: string;
   linkedInUrl?: string;
+  registrationsHeading?: string;
+  registrationsNote?: string;
   instagramUrl?: string;
   whatsappNumber?: string;
   requireCatalogGate?: boolean;
@@ -419,7 +421,7 @@ type RawSiteSettings = {
 
 const siteSettingsQuery = `*[_type == "siteSettings"][0]{
   footerBrandLines, footerAddress, footerEmail, enquiryEmail,
-  linkedInUrl, instagramUrl, whatsappNumber, requireCatalogGate, showBlogInNav,
+  linkedInUrl, instagramUrl, registrationsHeading, registrationsNote, whatsappNumber, requireCatalogGate, showBlogInNav,
   getInTouchLabel, navLabelHome, navLabelProducts, navLabelCatalog, navLabelBlog, navLabelOurStory,
   carouselIntervalSeconds, showTestimonials, testimonialsLimit,
   testimonialsDesktopSpeed, testimonialsMobileSpeed, testimonialsCompactQuote,
@@ -483,6 +485,8 @@ export async function getSiteSettings(): Promise<SiteSettingsContent> {
       enquiryEmail:
         doc.enquiryEmail || doc.footerEmail || sampleSiteSettings.footerEmail,
       linkedInUrl: doc.linkedInUrl,
+      registrationsHeading: doc.registrationsHeading,
+      registrationsNote: doc.registrationsNote,
       instagramUrl: doc.instagramUrl,
       whatsappNumber: doc.whatsappNumber || sampleSiteSettings.whatsappNumber,
       whatsappDigits: toWhatsAppDigits(
@@ -596,7 +600,7 @@ type RawCertification = {
 // comment on why) to the clean name every other file in this codebase
 // uses. Everything downstream of this query never needs to know the
 // underlying field is still literally called `logo`.
-const certificationsQuery = `*[_type == "certification"] | order(order asc){
+const certificationsQuery = `*[_type == "certification" && showOnSite != false] | order(order asc){
   name, description, "icon": logo, verificationUrl
 }`;
 

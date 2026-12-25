@@ -65,10 +65,10 @@ export const structure: StructureResolver = (S) =>
       // from visitors until Site Settings → "Show Certifications on
       // Home" is switched on — see siteSettingsType.ts.
       S.listItem()
-        .title("Certifications")
+        .title("Registrations & memberships")
         .child(
           S.documentTypeList("certification")
-            .title("Certifications")
+            .title("Registrations & memberships")
             .defaultOrdering([{ field: "order", direction: "asc" }]),
         ),
       // "Customers" added 4 Sep 2026 (owner: "let's move to brand
