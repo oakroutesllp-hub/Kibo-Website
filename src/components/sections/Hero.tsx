@@ -45,11 +45,10 @@ export function Hero({
           screen minus the nav (--nav-h, set by Nav.tsx) and the media fills
           it from the top. Offsetting the media by --nav-h as well left a
           white gap (22 Dec 2026, owner). */}
-      {/* 24 Dec 2026, owner: on phones the white fade "takes away from the
-          details of the apparel", so the picture ends cleanly and the text
-          sits on white below it. Computers keep the fade until the wider
-          cover pictures arrive. */}
-      <div className="relative min-h-0 flex-1 sm:absolute sm:inset-0">
+      {/* 25 Dec 2026, owner: no white fade on any screen. With the wider
+          2170x940 cover, the picture ends cleanly and the text sits on a solid
+          white band below it. */}
+      <div className="relative min-h-0 flex-1">
         {content.heroMedia?.type === "video" ? (
           <HeroVideo
             src={content.heroMedia.url}
@@ -89,16 +88,8 @@ export function Hero({
         )}
       </div>
 
-      {/* 20 Dec 2026 (owner): no white overlay at the top any more — the nav
-          is a solid band and the video starts beneath it, untouched. White
-          only rises from the bottom edge, strong enough that the heading,
-          supporting line and button read cleanly over the moving footage. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 hidden h-[11rem] bg-gradient-to-t from-background via-background/90 via-[68%] to-transparent sm:block"
-      />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1728px] shrink-0 flex-col items-center px-6 pb-[4.75rem] text-center sm:h-full sm:shrink sm:justify-end sm:px-10 sm:pb-2">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1728px] shrink-0 flex-col items-center px-6 pb-[4.75rem] text-center sm:px-10 sm:pb-3">
         {/* Eyebrow removed (29 Aug 2026, owner: "B2B Apparel Export —
             India to Africa - remove this"). */}
         {/* `text-h1` (40px, 29 Aug 2026) — the one "primary page heading"
