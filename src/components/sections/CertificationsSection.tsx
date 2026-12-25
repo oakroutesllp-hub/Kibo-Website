@@ -29,13 +29,13 @@ export function CertificationsSection({
             two sit either side of the centre line, three fill the row. */}
         <ul className="flex w-full flex-col items-center gap-8 sm:flex-row sm:flex-wrap sm:items-start sm:justify-center sm:gap-x-8">
           {certifications.map((cert) => (
-            <li key={cert.name} className={`flex w-full max-w-[15rem] flex-col items-center gap-2 ${certifications.length > 3 ? "sm:w-[11rem]" : ""}`}>
+            <li key={cert.name} className={`flex w-full flex-col items-center gap-2 ${certifications.length > 3 ? "max-w-[15rem] sm:w-[11rem]" : "max-w-[22rem]"}`}>
               <span className="text-h3 font-bold text-green-gray-deep">{cert.name}</span>
-              {cert.description && <span className="max-w-[15rem] text-support text-charcoal/70">{cert.description}</span>}
+              {cert.description && <span className={`text-support text-charcoal/70 ${certifications.length > 3 ? "max-w-[15rem]" : ""}`}>{cert.description}</span>}
             </li>
           ))}
         </ul>
-        <p className="text-support text-charcoal/60">{note || "Registration details available on request."}</p>
+        {note && <p className="text-support text-charcoal/60">{note}</p>}
       </div>
     </section>
   );

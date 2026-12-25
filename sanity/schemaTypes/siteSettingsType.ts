@@ -174,7 +174,7 @@ export const siteSettingsType = defineType({
     defineField({
       name: "registrationsNote",
       title: "Registrations section: line underneath",
-      description: 'Leave blank for "Registration details available on request."',
+      description: "Optional small line under the registrations. Leave blank to show nothing.",
       type: "string",
     }),
     defineField({
