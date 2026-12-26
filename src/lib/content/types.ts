@@ -116,6 +116,7 @@ export type SiteSettingsContent = {
   linkedInUrl?: string;
   registrationsHeading?: string;
   registrationsNote?: string;
+  productsNote?: string;
   instagramUrl?: string;
   whatsappNumber?: string;
   whatsappDigits?: string;

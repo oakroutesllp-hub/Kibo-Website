@@ -397,6 +397,7 @@ type RawSiteSettings = {
   linkedInUrl?: string;
   registrationsHeading?: string;
   registrationsNote?: string;
+  productsNote?: string;
   instagramUrl?: string;
   whatsappNumber?: string;
   requireCatalogGate?: boolean;
@@ -421,7 +422,7 @@ type RawSiteSettings = {
 
 const siteSettingsQuery = `*[_type == "siteSettings"][0]{
   footerBrandLines, footerAddress, footerEmail, enquiryEmail,
-  linkedInUrl, instagramUrl, registrationsHeading, registrationsNote, whatsappNumber, requireCatalogGate, showBlogInNav,
+  linkedInUrl, instagramUrl, registrationsHeading, registrationsNote, productsNote, whatsappNumber, requireCatalogGate, showBlogInNav,
   getInTouchLabel, navLabelHome, navLabelProducts, navLabelCatalog, navLabelBlog, navLabelOurStory,
   carouselIntervalSeconds, showTestimonials, testimonialsLimit,
   testimonialsDesktopSpeed, testimonialsMobileSpeed, testimonialsCompactQuote,
@@ -487,6 +488,7 @@ export async function getSiteSettings(): Promise<SiteSettingsContent> {
       linkedInUrl: doc.linkedInUrl,
       registrationsHeading: doc.registrationsHeading,
       registrationsNote: doc.registrationsNote,
+      productsNote: doc.productsNote,
       instagramUrl: doc.instagramUrl,
       whatsappNumber: doc.whatsappNumber || sampleSiteSettings.whatsappNumber,
       whatsappDigits: toWhatsAppDigits(

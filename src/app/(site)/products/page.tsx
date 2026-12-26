@@ -64,6 +64,7 @@ export default async function ProductsPage() {
       categories={categories}
       showBackToHome
       getInTouchLabel={settings.getInTouchLabel}
+      note={settings.productsNote}
     />
   );
 }

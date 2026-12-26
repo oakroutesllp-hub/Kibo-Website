@@ -147,6 +147,7 @@ export default async function Home() {
         headingLevel="h2"
         categories={productCategories}
         getInTouchLabel={settings.getInTouchLabel}
+        note={settings.productsNote}
       />
       {/* "Trusted by," 4 Sep 2026 — right after Products, not grouped
           with Certifications near the footer. See TrustedBySection.tsx's

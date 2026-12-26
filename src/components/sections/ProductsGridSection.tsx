@@ -72,6 +72,7 @@ export function ProductsGridSection({
   heading = "Products",
   showGetInTouch = true,
   getInTouchLabel = "Get in touch",
+  note,
 }: {
   categories: ProductCategoryContent[];
   headingLevel?: "h1" | "h2";
@@ -79,6 +80,7 @@ export function ProductsGridSection({
   heading?: string;
   showGetInTouch?: boolean;
   getInTouchLabel?: string;
+  note?: string;
 }) {
   const Heading = headingLevel;
   const { open: openTalkToKibo } = useTalkToKibo();
@@ -376,6 +378,8 @@ export function ProductsGridSection({
           </div>
         ))}
       </div>
+
+      {note && <p className="-mt-6 text-center text-support text-charcoal/60">{note}</p>}
 
       {/*
         **Rewired to the real shared modal, 30 Aug 2026** (owner: "all
