@@ -173,8 +173,8 @@ export const siteSettingsType = defineType({
     }),
     defineField({
       name: "productsNote",
-      title: "Products section: line under the cards",
-      description: "Small line shown under the product cards. Leave blank to show nothing.",
+      title: "Products section: line above the button",
+      description: "Line shown under the product cards, above Get in touch. Leave blank to show only the button.",
       type: "string",
     }),
     defineField({

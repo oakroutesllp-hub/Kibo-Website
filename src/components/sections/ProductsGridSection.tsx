@@ -379,8 +379,6 @@ export function ProductsGridSection({
         ))}
       </div>
 
-      {note && <p className="-mt-6 text-center text-support text-charcoal/60">{note}</p>}
-
       {/*
         **Rewired to the real shared modal, 30 Aug 2026** (owner: "all
         Talk to KIBO and Get in touch buttons should open up the inquiry
@@ -421,10 +419,7 @@ export function ProductsGridSection({
               becomes the real word-gap once both switch to `sm:inline`,
               reconstituting the original single-line sentence
               unchanged at `sm` and up. */}
-          <p className="text-center text-body text-charcoal/70">
-            <span className="block sm:inline">Looking for something else?</span>{" "}
-            <span className="block sm:inline">We build to your spec</span>
-          </p>
+          {note && <p className="text-center text-body text-charcoal/70">{note}</p>}
           <button
             type="button"
             onClick={openTalkToKibo}
